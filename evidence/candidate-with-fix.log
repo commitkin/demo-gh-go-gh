@@ -1,0 +1,67 @@
+Passing control with the candidate ZIP and just the wrapper import from cli/cli #14148
+Source of pkg/markdown/markdown.go at 1531837d8578fecd64eb8050d44a3665d85f9219
+https://github.com/cli/cli/pull/14148
+The upstream migration also changed other files. This control applies only this hunk.
+
+--- a/pkg/markdown/markdown.go
++++ b/pkg/markdown/markdown.go
+@@ -4,7 +4,7 @@
+ 	"os"
+ 	"strconv"
+ 
+-	"github.com/charmbracelet/glamour"
++	"charm.land/glamour/v2"
+ 	ghMarkdown "github.com/cli/go-gh/v2/pkg/markdown"
+ )
+ 
+
+Independent local replay on macOS arm64, Go 1.27.5. This is separate from GitHub Actions.
+cli/go-gh parent 7a33a08c5595f7c61662d1f54ad173de87ca2963
+cli/go-gh #281   7de215ca6ceb82b2944d7e8bf1ed2a1ac606a5ca
+cli/cli          401854ece831e121c046e94566c7f5195fc559f6
+Replayed before adding the CI workflow. Local root redacted as $REPLAY.
+The CLI source retains its old Glamour requirement and adds only the candidate Glamour v2 pin.
+go mod download all completed go.sum (+347 lines). No test edits.
+For each attempt, a local helper using Commitkin's Go installer with local paths
+verified the ZIP contents and selected replacement, checked go mod verify,
+and hashed all 459 other modules with their versions and checksums.
+The first two manifest hashes precede the temporary replacement.
+The line after the JSON is the loaded go-gh Markdown package path from go list -deps -test.
+GOTOOLCHAIN=local GOENV=off GOFLAGS= GOWORK=off GOPROXY=off GOSUMDB=off GOMAXPROCS=5
+go test -mod=readonly -count=1 -v -run '^TestPRView_Preview$' ./pkg/cmd/pr/view
+
+go version go1.27.5 darwin/arm64
+1436ffd54fc3cfc2640d2377e6375680acaa5b417ba54314e874906d4e2b6213  go.mod
+13f21c059f5021da1363723d6efd116eb2445da907e6bea71186379244075a66  go.sum
+60db1e6ab53fae1584d63b27b14f06b546e421a6b3070ff197165cbbcfd8f0f7  pkg/markdown/markdown.go
+932190a6b872b5e49fa893d05a73b18f81d1d8fd52aeb613b56d0368b6b612f6  pkg/cmd/pr/view/view_test.go
+{"artifact":"5677f9d23d87779000f7666f24b1218b1625cfe5e6dd32cce146e1b00398447c","dependencies":"c2a7b7b763fecf0ea5ca38754f3fa89ff2101289a85d11d0ffda24dc2e7a8713","installed":"5677f9d23d87779000f7666f24b1218b1625cfe5e6dd32cce146e1b00398447c","selected_version":"v2.16.2"}
+$REPLAY/unpacked-control/pkg/markdown
+=== RUN   TestPRView_Preview
+=== RUN   TestPRView_Preview/Merged_PR
+=== RUN   TestPRView_Preview/Open_PR_with_some_checks_failing
+=== RUN   TestPRView_Preview/Open_PR_with_no_checks
+=== RUN   TestPRView_Preview/Open_PR_with_reviewers_by_number
+=== RUN   TestPRView_Preview/Closed_PR
+=== RUN   TestPRView_Preview/Draft_PR
+=== RUN   TestPRView_Preview/Open_PR_with_all_checks_passing
+=== RUN   TestPRView_Preview/Open_PR_with_all_checks_failing
+=== RUN   TestPRView_Preview/Open_PR_with_some_checks_pending
+=== RUN   TestPRView_Preview/PR_with_auto-merge_enabled
+=== RUN   TestPRView_Preview/Open_PR_without_metadata
+=== RUN   TestPRView_Preview/Open_PR_with_metadata_by_number
+--- PASS: TestPRView_Preview (0.00s)
+    --- PASS: TestPRView_Preview/Merged_PR (0.00s)
+    --- PASS: TestPRView_Preview/Open_PR_with_some_checks_failing (0.00s)
+    --- PASS: TestPRView_Preview/Open_PR_with_no_checks (0.00s)
+    --- PASS: TestPRView_Preview/Open_PR_with_reviewers_by_number (0.00s)
+    --- PASS: TestPRView_Preview/Closed_PR (0.00s)
+    --- PASS: TestPRView_Preview/Draft_PR (0.00s)
+    --- PASS: TestPRView_Preview/Open_PR_with_all_checks_passing (0.00s)
+    --- PASS: TestPRView_Preview/Open_PR_with_all_checks_failing (0.00s)
+    --- PASS: TestPRView_Preview/Open_PR_with_some_checks_pending (0.00s)
+    --- PASS: TestPRView_Preview/PR_with_auto-merge_enabled (0.00s)
+    --- PASS: TestPRView_Preview/Open_PR_without_metadata (0.00s)
+    --- PASS: TestPRView_Preview/Open_PR_with_metadata_by_number (0.00s)
+PASS
+ok  	github.com/cli/cli/v2/pkg/cmd/pr/view	0.232s

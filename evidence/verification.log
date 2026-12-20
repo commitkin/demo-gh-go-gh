@@ -1,0 +1,21 @@
+Consumer workflow excerpts from https://github.com/commitkin/demo-gh-go-gh/actions/runs/50691203667/job/156418667692
+Commitkin 01a295a7-d35f-72eb-911f-9eb05323f19a
+Consumer commit 04df348559ce112dc0fc18c756ec4769fed84e0a
+go test -run ^TestPRView_Preview$ ./pkg/cmd/pr/view
+UTC timestamps retained. Job and step prefixes, runner setup, and cleanup omitted.
+Verification using only the base ZIP.
+
+2026-12-20T22:55:41.9707699Z go version go1.27.5 linux/amd64
+2026-12-20T22:55:41.9722188Z 88378ef5e6db4eaab8134df88e977d4658b53d47007d56263f55b5b7960b0da9  /inputs/change.zip
+2026-12-20T22:55:41.9727679Z 13f21c059f5021da1363723d6efd116eb2445da907e6bea71186379244075a66  go.sum
+2026-12-20T22:55:41.9728730Z 1563de3c9f5e6008b743478720205c13d1733f93e63fa0aa6b8f63850ffe8d24  pkg/markdown/markdown.go
+2026-12-20T22:55:41.9732079Z 932190a6b872b5e49fa893d05a73b18f81d1d8fd52aeb613b56d0368b6b612f6  pkg/cmd/pr/view/view_test.go
+2026-12-20T22:55:41.9776479Z github.com/cli/go-gh/v2 v2.16.2 => /tmp/commitkin-go-target
+2026-12-20T22:55:42.1012587Z go-gh markdown from /tmp/commitkin-go-target/pkg/markdown
+2026-12-20T22:55:42.1018286Z 2058e60e51f23499fd800f16cf527fd6461cad31024267a988415024e2425831  /tmp/commitkin-go-target/pkg/markdown/markdown.go
+2026-12-20T22:55:42.1029918Z 	"github.com/charmbracelet/glamour"
+2026-12-20T22:55:42.1415945Z charm.land/glamour/v2 v2.0.2-0.20261015065741-010543cac1a0
+2026-12-20T22:55:42.1416684Z github.com/charmbracelet/glamour v0.10.0
+2026-12-20T22:55:50.0198768Z COMMITKIN_PACKAGE {"artifact":"88378ef5e6db4eaab8134df88e977d4658b53d47007d56263f55b5b7960b0da9","dependencies":"c2a7b7b763fecf0ea5ca38754f3fa89ff2101289a85d11d0ffda24dc2e7a8713","installed":"88378ef5e6db4eaab8134df88e977d4658b53d47007d56263f55b5b7960b0da9","selected_version":"v2.16.2"}
+2026-12-20T22:55:50.0201139Z COMMITKIN_TEST_START
+2026-12-20T22:56:15.9191567Z COMMITKIN_RESULTS {"Passed":12,"Failures":null}
